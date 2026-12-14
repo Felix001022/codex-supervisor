@@ -1,0 +1,18 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "Codex Supervisor",
+  "description": "Live Codex CLI supervision panel in the side pane: real-time Gemini & Codex activity, review verdicts, Codex independent thoughts, task routing, and live model/effort switching.",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "Codex Supervisor",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Codex Supervisor"
+      }
+    ]
+  }
+}

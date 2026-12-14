@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Supervisor</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app state-idle">
+    <header class="header">
+      <!-- Row 1: Brand + Model/Effort switcher -->
+      <div class="header-row">
+        <div class="title-wrap">
+          <span class="pulse-dot" id="pulseDot"></span>
+          <h1 class="title">Codex Supervisor</h1>
+        </div>
+        <button type="button" class="model-btn" id="modelBtn" title="切换 Codex 模型与思考深度">
+          <span id="modelLabel">gpt-6.1-sol</span>
+          <span class="effort-tag" id="effortLabel">medium</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+      </div>
+
+      <!-- Row 2: 3 primary non-wrapping tabs -->
+      <nav class="primary-tabs" role="tablist" aria-label="主视图切换">
+        <button type="button" class="ptab" id="ptabRouting" data-view="routing" role="tab">实时分工</button>
+        <button type="button" class="ptab active" id="ptabReview" data-view="review" role="tab">事后审查</button>
+        <button type="button" class="ptab" id="ptabRules" data-view="rules" role="tab">路由规则</button>
+      </nav>
+
+      <!-- Row 3: Slim scope + pager bar (shown on Tabs 1 & 2) -->
+      <div class="subbar" id="scopeBar">
+        <div class="scope-group">
+          <button type="button" class="scope-btn active" id="tabCurrent" data-scope="current">
+            当前对话 <span class="tab-count" id="countCurrent">0</span>
+          </button>
+          <span class="scope-sep">|</span>
+          <button type="button" class="scope-btn" id="tabAll" data-scope="all">
+            全部 <span class="tab-count" id="countAll">0</span>
+          </button>
+        </div>
+        <div class="turn-pager">
+          <button type="button" class="pager-btn" id="prevTurnBtn" title="上一轮" disabled>‹</button>
+          <span class="pager-label" id="pagerLabel">0/0</span>
+          <button type="button" class="pager-btn" id="nextTurnBtn" title="下一轮" disabled>›</button>
+        </div>
+      </div>
+
+      <div class="status-bar" id="statusBar">
+        <span class="status-text" id="statusText">待命 · 发送消息后自动显示实时动态</span>
+      </div>
+    </header>
+
+    <!-- Inline collapsible model & effort picker -->
+    <section class="picker hidden" id="pickerPanel" aria-label="模型与思考深度配置">
+      <div class="picker-head">
+        <span class="picker-title">⚙️ Codex 模型与思考深度</span>
+        <div class="picker-actions">
+          <button type="button" class="mini-btn" id="refreshModelsBtn">↻ 刷新列表</button>
+          <button type="button" class="mini-btn" id="closePickerBtn">完成</button>
+        </div>
+      </div>
+
+      <div class="picker-block">
+        <div class="picker-label">思考深度（自动档 = 聊天 Low / 代码 High）</div>
+        <div class="effort-grid" id="effortGrid">
+          <button type="button" class="effort-btn" data-mode="auto" data-effort="high">Auto · 智能</button>
+          <button type="button" class="effort-btn" data-mode="fixed" data-effort="low">Low · 快</button>
+          <button type="button" class="effort-btn" data-mode="fixed" data-effort="medium">Medium</button>
+          <button type="button" class="effort-btn" data-mode="fixed" data-effort="high">High · 深</button>
+        </div>
+      </div>
+
+      <div class="picker-block">
+        <div class="picker-label-row">
+          <span class="picker-label">选择模型（立即写入 config.toml，下轮生效）</span>
+          <span class="badge badge-gray" id="modelSourceBadge">预置候选</span>
+        </div>
+        <div class="model-grid" id="modelGrid"></div>
+      </div>
+
+      <div class="picker-toast" id="pickerToast"></div>
+    </section>
+
+    <main class="main" id="mainContent">
+      <div class="empty-state">
+        <div class="empty-icon">🛡️</div>
+        <div class="empty-title">Codex 监管面板已就绪</div>
+        <p class="empty-desc">
+          在左侧发送聊天、想法或代码任务后，这里会实时展示多 Agent 分工、事后审查裁决、独立想法与活动流。
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

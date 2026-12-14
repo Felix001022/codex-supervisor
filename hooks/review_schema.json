@@ -1,0 +1,71 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "summary",
+    "codex_thoughts",
+    "routing",
+    "blocking_issues",
+    "non_blocking_notes"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "BLOCK"],
+      "description": "PASS if the reply/changes are accurate, complete, and safe; BLOCK only for real bugs, missed requirements, factual errors/hallucinations, security leaks, broken builds/tests, or an unexecuted mandatory Codex handoff."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise 1-2 sentence overall evaluation in Chinese (中文)."
+    },
+    "codex_thoughts": {
+      "type": "array",
+      "description": "Codex's own independent thoughts, alternative perspectives, sharper angles, or creative ideas in Chinese (1-4 concrete points). Always share genuinely valuable independent perspective during chat, Q&A, architecture, or brainstorming.",
+      "items": { "type": "string" }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["best_owner", "reason", "handoff_task"],
+      "description": "Routing assessment deciding whether Antigravity (Gemini), Codex (OpenAI), or a collaborative split is best suited for the current/next task.",
+      "properties": {
+        "best_owner": {
+          "type": "string",
+          "enum": ["antigravity", "codex", "collaborate"]
+        },
+        "reason": {
+          "type": "string",
+          "description": "Brief 1-sentence Chinese rationale for this ownership choice."
+        },
+        "handoff_task": {
+          "type": "string",
+          "description": "Concrete task description to delegate to Codex via MCP right now ONLY when best_owner is 'codex' or 'collaborate' AND verdict is 'BLOCK' because Codex has not yet handled that work. Empty string otherwise."
+        }
+      }
+    },
+    "blocking_issues": {
+      "type": "array",
+      "description": "High-confidence defects that must be fixed before stopping. Must be empty when verdict is PASS.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["location", "severity", "issue", "suggested_fix"],
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "File path + line number for code edits, or topic/section for chat replies."
+          },
+          "severity": { "type": "string", "enum": ["critical", "high"] },
+          "issue": { "type": "string" },
+          "suggested_fix": { "type": "string" }
+        }
+      }
+    },
+    "non_blocking_notes": {
+      "type": "array",
+      "description": "Optional minor caveats or polish suggestions in Chinese that do not block delivery.",
+      "items": { "type": "string" }
+    }
+  }
+}

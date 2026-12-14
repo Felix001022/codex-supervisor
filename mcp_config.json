@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "codex": {
+      "command": "/bin/sh",
+      "args": ["${PLUGIN_ROOT}/bin/start_codex_mcp.sh"]
+    },
+    "router": {
+      "command": "/bin/sh",
+      "args": ["${PLUGIN_ROOT}/bin/start_router_mcp.sh"]
+    }
+  }
+}

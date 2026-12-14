@@ -1,0 +1,6 @@
+{
+  "name": "codex_board",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Native Antigravity side-pane monitor for Codex Supervisor"
+}

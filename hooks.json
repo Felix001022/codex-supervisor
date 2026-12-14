@@ -1,0 +1,30 @@
+{
+  "codex-supervisor": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 hooks/codex_supervisor_hook.py pre-invocation",
+        "timeout": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 hooks/codex_supervisor_hook.py post-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 hooks/codex_supervisor_hook.py stop",
+        "timeout": 240
+      }
+    ]
+  }
+}

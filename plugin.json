@@ -1,0 +1,21 @@
+{
+  "name": "codex-supervisor",
+  "displayName": "Codex Supervisor",
+  "version": "4.2.0",
+  "author": {
+    "name": "Felix001022",
+    "url": "https://github.com/Felix001022"
+  },
+  "homepage": "https://github.com/Felix001022/codex-supervisor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Felix001022/codex-supervisor"
+  },
+  "logo": "assets/logo.svg",
+  "description": "3-tab Antigravity multi-agent router & Codex CLI supervisor side pane (实时分工 / 事后审查 / 路由规则): domain-based routing, opt-in Git diff review, live model switcher, and Codex MCP collaboration.",
+  "suggestedPrompts": [
+    "Ask Codex to review my implementation plan before editing code",
+    "Run a Codex review on the current conversation reply",
+    "Show the latest Codex Supervisor review log"
+  ]
+}
